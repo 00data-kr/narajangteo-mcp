@@ -3,7 +3,7 @@
   "name": "kr.00data/narajangteo",
   "title": "공공일감 — 나라장터 입찰공고",
   "description": "Search Korean public bid notices (Narajangteo/G2B, D2B, LH, K-water, KEPCO, KOGAS) and read attachments.",
-  "version": "0.8.0",
+  "version": "0.10.0",
   "websiteUrl": "https://work.00data.kr/ai/mcp",
   "repository": {
     "url": "https://github.com/00data-kr/narajangteo-mcp",

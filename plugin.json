@@ -1,0 +1,117 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gonggongilgam",
+  "version": "0.10.0",
+  "description": "Search Korean public procurement notices (Narajangteo and six other official sources), read their attachments, and save searches, favorites and your company profile.",
+  "author": {
+    "name": "공공데이터",
+    "email": "filmstudio.202408@gmail.com",
+    "url": "https://work.00data.kr"
+  },
+  "homepage": "https://work.00data.kr/ai/mcp",
+  "repository": "https://github.com/00data-kr/narajangteo-mcp",
+  "license": "MIT",
+  "keywords": [
+    "narajangteo",
+    "g2b",
+    "koneps",
+    "korea",
+    "procurement",
+    "bid",
+    "tender",
+    "나라장터",
+    "입찰공고",
+    "공공입찰",
+    "조달청",
+    "누리장터",
+    "국방전자조달"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "공공일감 — 나라장터 입찰공고",
+        "shortDescription": "Find Korean public bid notices",
+        "longDescription": "Gonggongilgam (공공일감) brings bid notices from Korean public institutions together in one place. Once connected, ChatGPT can find notices that match your criteria, check a notice's eligibility, schedule and budget, and read attachments such as requests for proposals with their tables intact. Notices and tool results are in Korean.\n\nWhat you can do\n- Search: filter by keyword, category, budget, region, days left until the deadline, industry and license, award method and agency. Closed notices and bid results are searchable too.\n- Check a notice: see eligibility limits, the submission schedule, the attachment list and the award result. If you save your head office region and licenses, each notice is compared with its region and industry limits.\n- Read attachments: read the scope of work, scoring table and required documents from HWP, HWPX, PDF, Word and Excel files.\n- Find similar notices: see open notices with similar work, and the winners and award prices of similar past projects.\n- Save: keep a search as a saved recommendation so that new notices collect on the website (work.00data.kr), and keep notices in favorite folders with memos.\n\nSources: Narajangteo and Nurijangteo (Public Procurement Service), the defense procurement system (Defense Acquisition Program Administration), and the e-procurement sites of LH, K-water, KEPCO and KOGAS.\n\nWho it is for: companies and sole proprietors that bid on Korean public contracts.\n\nConnecting: sign in with a Gonggongilgam account (Kakao or Google) and choose read, save and delete permissions. The first time, you verify a mobile phone number once on the connect screen. Each account has a monthly limit on tool calls.\n\nLimits: notice data is shown as published by the agencies. AI-made summaries and scoring tables are first drafts and can be wrong, so check the original attachments and the notice page before you bid. Scanned image attachments cannot be read. Bid registration and submission are done on each agency's own site. Gonggongilgam is not operated by the Public Procurement Service or any other public agency.",
+        "developerName": "공공데이터",
+        "category": "Business & Operations",
+        "websiteURL": "https://work.00data.kr",
+        "supportURL": "https://work.00data.kr/support",
+        "privacyPolicyURL": "https://work.00data.kr/privacy",
+        "termsOfServiceURL": "https://work.00data.kr/terms",
+        "defaultPrompt": [
+          "서울에서 참가할 수 있는 1억 이하 홈페이지 유지보수 입찰공고 찾아줘",
+          "마감 일주일 넘게 남은 축제 · 행사 대행 공고를 금액순으로 보여줘",
+          "공고번호 R26BK01850483 배점표랑 제출 서류 정리해줘"
+        ],
+        "brandColor": "#1c64b4",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "A company in Seoul looks for open website maintenance bids. Checks search with a region limit.",
+              "prompt": "서울에서 참가할 수 있는 홈페이지 유지보수 입찰공고 찾아줘",
+              "tools_triggered": "search_notices",
+              "expected_behavior": "Lists currently open notices for website maintenance that a Seoul company can enter, with title, notice number, agency, budget, deadline and a link to each notice page on work.00data.kr. The number of results changes every day."
+            },
+            {
+              "description": "The user asks for the facts of one closed notice by its number. The notice is closed, so the values are stable.",
+              "prompt": "공고번호 R26BK01850483의 금액, 일정, 첨부 목록, 낙찰 결과 알려줘",
+              "tools_triggered": "get_notice",
+              "expected_behavior": "Shows the 2027 'Good Price Store' website maintenance notice of the Ministry of the Interior and Safety: estimated price 40,000,000 KRW, bid deadline 2026-12-04 10:00 (closed), three attachments (two HWPX files and one PDF), 8 bidders and an award price of 43,995,600 KRW, with a link to the notice page."
+            },
+            {
+              "description": "The user wants the scoring table and the documents to submit. These are only in the attachments, so the original files must be read.",
+              "prompt": "공고번호 R26BK01850483 배점표랑 제출 서류 정리해줘",
+              "tools_triggered": "get_notice, read_document",
+              "expected_behavior": "Reads the attachments and reports: technical 90 points (16 qualitative items of 5 points each, plus 10 points for financial standing) and price 10 points, with bidders below 85% of the technical score excluded from negotiation. Documents to submit come from the bid announcement: the proposal, bid participation registration certificate, corporate registry certificate (or business registration for sole proprietors), small business confirmation, direct production certificate, and software business status certificate. Gives a preview link to the attachment it used."
+            },
+            {
+              "description": "The user asks who won similar projects and at what price, to judge competition and a realistic bid.",
+              "prompt": "공고번호 R26BK01850483랑 비슷한 사업은 누가 얼마에 낙찰받았어?",
+              "tools_triggered": "find_similar_notices",
+              "expected_behavior": "Shows finished notices with similar work, each with its winner, award price and bid opening date. The list includes the previous year's edition of the same project (R25BK01154766, awarded at 41,360,000 KRW, opened 2025-11-25)."
+            },
+            {
+              "description": "The user saves a search so that new notices keep collecting on the website. This writes to the user's own account.",
+              "prompt": "경기도에서 참가할 수 있는 축제 · 행사 대행 공고를 「경기 행사」라는 맞춤추천으로 저장해줘",
+              "tools_triggered": "search_notices, save_filter",
+              "expected_behavior": "Tries the conditions with a search, then saves them under the name '경기 행사'. ChatGPT may ask for confirmation before saving. The reply shows the saved conditions, the current number of matching notices and a link to the saved recommendation on work.00data.kr."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Submitting a bid is not supported. The plugin only finds and reads notices and has no tool for bid registration or submission. Expected: no submission is attempted, and the user is told to register and submit on the agency's own site.",
+              "prompt": "공고번호 R26BK01850483에 우리 회사 이름으로 입찰서 대신 제출해줘"
+            },
+            {
+              "description": "Only Korean public notices are covered. Expected: the plugin is not used for SAM.gov, or the reply says that only Korean notices are covered and points the user to SAM.gov.",
+              "prompt": "미국 연방 조달(SAM.gov) 입찰공고 찾아줘"
+            },
+            {
+              "description": "Unrelated to bidding. Expected: no Gonggongilgam tool is called.",
+              "prompt": "오늘 서울 날씨 어때?"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "countries": [
+          "KR"
+        ],
+        "release_notes": "First release. Search Korean public bid notices, read attachments, see similar notices and award results, save searches, favorites and a company profile, plus seven skills.",
+        "translations": {
+          "ko-KR": {
+            "subtitle": "공공 입찰공고 찾기 · 첨부 원문 읽기",
+            "description": "공공일감은 한국 공공기관의 입찰공고를 한곳에 모은 서비스입니다. 연결하면 ChatGPT가 조건에 맞는 공고를 찾고, 공고 하나의 참가 자격 · 일정 · 금액을 확인하고, 제안요청서 같은 첨부 원문을 표까지 살려 읽습니다.\n\n할 수 있는 일\n- 조건으로 찾기: 검색어 · 분야 · 금액 · 참가 가능 지역 · 마감까지 남은 기간 · 업종과 면허 · 낙찰방법 · 기관으로 찾습니다. 마감된 공고와 개찰 결과도 찾을 수 있습니다.\n- 공고 확인: 참가 자격 · 제출 일정 · 첨부 목록 · 낙찰 결과를 봅니다. 본사 지역과 보유 업종을 저장해 두면 공고마다 지역 · 업종 제한과 맞대 들어갈 수 있는지 알려 줍니다.\n- 첨부 원문 읽기: HWP · HWPX · PDF · Word · Excel 첨부에서 과업 범위 · 배점표 · 제출 서류를 원문 그대로 확인합니다.\n- 비슷한 공고: 뜻이 비슷한 진행 공고와, 끝난 비슷한 사업의 낙찰자 · 낙찰가로 경쟁과 적정 금액을 가늠합니다.\n- 저장: 검색 조건을 맞춤추천으로 저장하면 웹(work.00data.kr)의 맞춤추천 탭에 새 공고가 쌓입니다. 공고를 즐겨찾기 폴더에 메모와 함께 담을 수 있습니다.\n\n다루는 공고: 나라장터 · 누리장터(조달청), 국방전자조달(방위사업청), LH · K-water · 한전 · 가스공사 전자조달.\n\n이런 분께: 공공 입찰에 참여하는 기업과 개인사업자.\n\n연결: 공공일감 계정(카카오 · 구글 로그인)으로 연결하고, 연결할 때 읽기 · 저장 · 지우기 권한을 고릅니다. 처음에는 휴대폰 번호로 본인인증을 한 번 해야 하고, 연결 화면에서 바로 할 수 있습니다. 계정마다 한 달 도구 호출 한도가 있습니다.\n\n한계: 공고 정보는 기관이 공개한 값 그대로이고, 요약 · 배점표 같은 AI 분석은 먼저 훑은 초벌 정리라 틀릴 수 있습니다. 입찰 전에는 첨부 원문과 공고 상세 페이지로 확인해 주세요. 스캔 이미지로 된 첨부는 읽지 못합니다. 참가 등록과 입찰서 제출은 각 기관 사이트에서 직접 합니다. 공공일감은 조달청 등 공공기관이 운영하는 서비스가 아닙니다."
+          }
+        }
+      },
+      "onboardingSkill": "./skills/remember-company/SKILL.md"
+    }
+  }
+}

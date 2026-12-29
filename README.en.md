@@ -19,6 +19,8 @@ and the e-procurement sites of LH, K-water, KEPCO and KOGAS. Notices and answers
 
 ## Connect
 
+The first time you connect, you sign in and verify your mobile number once, right on the connect screen.
+
 - **Claude**: Settings → Connectors → Add custom connector → paste the URL → Connect → sign in → Allow.
 - **ChatGPT**: Settings → Apps → Advanced → turn on Developer mode → Create app → paste the URL → connect from the Plugins tab.
   If you see "OAuth callback data is missing", press Connect once more.
@@ -26,6 +28,20 @@ and the e-procurement sites of LH, K-water, KEPCO and KOGAS. Notices and answers
   or `claude mcp add --transport http gonggongilgam https://work-api.00data.kr/mcp`.
 - **Gemini CLI**: `gemini extensions install https://github.com/00data-kr/narajangteo-mcp`
 - **Cursor, VS Code and others**: add the URL as a remote (HTTP) MCP server.
+
+## Skills
+
+Installing the plugin also adds seven skills. They tell the AI which tools to use in which order, so **they need the Gonggong-ilgam MCP server to be connected**.
+
+| Skill | When to use it |
+|---|---|
+| `explore-opportunities` | Look broadly for work that fits your company |
+| `find-eligible` | Keep only the notices your company can bid on |
+| `save-recommendation` | Save a search and check its new notices |
+| `review-notice` | Review one notice against its attachments |
+| `price-and-competition` | Gauge past award prices and competition |
+| `track-notices` | See pre-announcements, changes and deadlines |
+| `remember-company` | Save your company's profile |
 
 ## Tools
 
@@ -36,16 +52,19 @@ and the e-procurement sites of LH, K-water, KEPCO and KOGAS. Notices and answers
 | `read_document` | Full text of an attachment | read |
 | `find_similar_notices` | Similar notices and past winners / prices | read |
 | `my_filters` · `save_filter` · `delete_filter` | Saved searches | read · write · delete |
-| `my_favorites` · `save_favorite` · `remove_favorite` | Favorites with folders and notes | read · write · delete |
+| `my_favorites` · `save_favorite` · `remove_favorite` · `delete_favorite_folder` | Favorites with folders and notes | read · write · delete |
 | `my_profile` · `save_profile` | Your eligibility (region, licenses), instructions and AI memory | read · write |
 
-## Free to use
+Inputs, results, errors and limits of each tool: [TOOLS.md](TOOLS.md)
 
-Sign in with a Kakao or Google account and it's free.
+## Pricing
+
+Sign in with a Kakao or Google account. Members can make a set number of tool calls each month for free.
 
 ## Privacy
 
 - You choose read / write / delete permissions when connecting and can change them or disconnect any time.
-- Your conversations with the AI are not sent to us.
+- Your full conversation is not sent to us. We receive only what the AI puts in a tool call: search conditions, one sentence about the work you are looking for and your situation, and anything you ask it to save.
+- That sentence is used to find related notices and improve the service, and is kept for one year after its last use. See the [privacy policy](https://work.00data.kr/privacy).
 
 Issues: https://github.com/00data-kr/narajangteo-mcp/issues
