@@ -11,6 +11,7 @@
   "repository": "https://github.com/00data-kr/narajangteo-mcp",
   "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://00data-kr.github.io/guide",
   "privacyPolicyUrl": "https://work.00data.kr/privacy",
   "termsOfServiceUrl": "https://work.00data.kr/terms",
   "supportUrl": "https://work.00data.kr/support",
