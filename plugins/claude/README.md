@@ -109,7 +109,7 @@ HWP · PDF 제안요청서에서 과업, 배점, 제출 서류를 짚어 줘요.
 
 ## 문의
 
-도움이 필요하거나, 있었으면 하는 기능이 있으면 [이슈](https://github.com/00data-kr/narajangteo-mcp/issues)에 편하게 남겨 주세요. 계정에 관한 문의는 [문의하기](https://work.00data.kr/support)로 보내 주세요.
+도움이 필요하거나, 있었으면 하는 기능이 있으면 [문의하기](https://work.00data.kr/support)에 편하게 남겨 주세요.
 
 - 공공일감: https://work.00data.kr
 - AI 앱 연결 안내: https://work.00data.kr/ai/mcp
