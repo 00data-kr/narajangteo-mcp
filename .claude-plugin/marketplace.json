@@ -14,7 +14,7 @@
       "author": {
         "name": "공공데이터"
       },
-      "source": "./",
+      "source": "./plugins/claude",
       "category": "productivity",
       "homepage": "https://github.com/00data-kr/narajangteo-mcp"
     }
