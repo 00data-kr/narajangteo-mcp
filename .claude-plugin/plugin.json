@@ -10,6 +10,8 @@
   "homepage": "https://work.00data.kr/ai/mcp",
   "repository": "https://github.com/00data-kr/narajangteo-mcp",
   "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://work.00data.kr/privacy",
   "keywords": ["narajangteo", "g2b", "koneps", "korea", "procurement", "bid", "나라장터", "입찰공고"],
   "mcpServers": "./.mcp.json"
 }
