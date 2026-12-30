@@ -50,6 +50,7 @@ Installing the plugin also adds seven skills. They tell the AI which tools to us
 | `search_notices` | Search notices, with counts | read |
 | `get_notice` | One notice: budget, deadline, eligibility, attachments, award result | read |
 | `read_document` | Full text of an attachment | read |
+| `view_document_page` | One page, as an image, of a PDF whose text cannot be extracted | read |
 | `find_similar_notices` | Similar notices and past winners / prices | read |
 | `my_filters` · `save_filter` · `delete_filter` | Saved searches | read · write · delete |
 | `my_favorites` · `save_favorite` · `remove_favorite` · `delete_favorite_folder` | Favorites with folders and notes | read · write · delete |

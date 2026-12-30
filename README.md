@@ -147,6 +147,7 @@ VS Code는 `.vscode/mcp.json`에:
 | `search_notices` | 조건으로 공고 찾기 · 건수 | 읽기 |
 | `get_notice` | 공고 하나의 금액 · 마감 · 자격 · 첨부 목록 · 낙찰 결과 | 읽기 |
 | `read_document` | 첨부 원문 전체를 표까지 살려 읽기 | 읽기 |
+| `view_document_page` | 글자를 꺼낼 수 없는 PDF를 한 쪽씩 이미지로 보기 | 읽기 |
 | `find_similar_notices` | 비슷한 공고 · 끝난 비슷한 공고의 낙찰자와 낙찰가 | 읽기 |
 | `my_filters` | 내 맞춤추천 목록과 새 공고 수 | 읽기 |
 | `save_filter` | 맞춤추천 만들기 · 고치기 | 저장 |

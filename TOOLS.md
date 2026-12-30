@@ -5,10 +5,10 @@ Gonggongilgam (공공일감) lets an AI app search Korean public bid notices, re
 | | |
 |---|---|
 | Server | `https://work-api.00data.kr/mcp` (Streamable HTTP) |
-| Tool version | 0.10.0 |
-| Tools | 13 — 7 read, 3 write, 3 sensitive write |
+| Tool version | 0.11.0 |
+| Tools | 14 — 8 read, 3 write, 3 sensitive write |
 | Language | Tool descriptions, notices and results are in Korean |
-| Result format | One Markdown text block per call |
+| Result format | One Markdown text block per call. `view_document_page` adds one image |
 | Coverage | Notices published by Narajangteo and Nurijangteo (Public Procurement Service), the defense procurement system (DAPA), and the e-procurement sites of LH, K-water, KEPCO and KOGAS |
 
 The server does not submit bids, register bidders, take payments or move money. It writes only to the signed-in user's own Gonggongilgam account.
@@ -27,6 +27,7 @@ The server does not submit bids, register bidders, take payments or move money. 
 | `search_notices` | Finds notices that match conditions | Read | Stores the `intent` sentence (see [Data](#data)) | read |
 | `get_notice` | Shows one notice in full | Read | No | read |
 | `read_document` | Reads one attachment as Markdown | Read | No | read |
+| `view_document_page` | Shows one page of a PDF as an image | Read | No | read |
 | `find_similar_notices` | Finds similar notices and past award results | Read | No | read |
 | `my_filters` | Lists the user's saved searches | Read | No | read |
 | `my_favorites` | Lists favorite folders, notices and memos | Read | No | read |
@@ -38,7 +39,7 @@ The server does not submit bids, register bidders, take payments or move money. 
 | `remove_favorite` | Removes a notice and its memo from a folder | Sensitive write | Yes, cannot be undone | delete |
 | `delete_favorite_folder` | Deletes a folder with its notices and memos | Sensitive write | Yes, cannot be undone | delete |
 
-MCP annotations: read tools have `readOnlyHint: true`. Write and sensitive write tools have `readOnlyHint: false` and `destructiveHint: true`, because each of them can overwrite or delete something the user saved. Only `read_document` has `openWorldHint: true`: it downloads the public attachment from the issuing agency's site when called.
+MCP annotations: read tools have `readOnlyHint: true`. Write and sensitive write tools have `readOnlyHint: false` and `destructiveHint: true`, because each of them can overwrite or delete something the user saved. Only `read_document` and `view_document_page` have `openWorldHint: true`: they download the public attachment from the issuing agency's site when called.
 
 ## Read tools
 
@@ -76,7 +77,19 @@ Finds notices that match the given conditions. By default it returns open notice
 | `index` | integer, **required** | Attachment number from the `get_notice` attachment list |
 | `page` | integer | Default 1. Long documents are split at about 40,000 characters |
 
-**Returns** the full text as Markdown with tables kept, not a summary. The first page includes the outline and the page count. Reads HWP, HWPX, PDF, Word, Excel, PowerPoint (PPTX) and ZIP files. Scanned images without text cannot be read. The original file is not stored.
+**Returns** the full text as Markdown with tables kept, not a summary. The first page includes the outline and the page count. Reads HWP, HWPX, PDF, Word, Excel, PowerPoint (PPTX) and ZIP files. For a PDF whose text cannot be extracted, use `view_document_page`. The original file is not stored.
+
+### `view_document_page`
+
+For PDFs whose text cannot be extracted, such as scanned paper or pages where the letters are drawn as pictures.
+
+| Input | Type | Notes |
+|---|---|---|
+| `id` | string, **required** | Notice number |
+| `index` | integer, **required** | Attachment number from the `get_notice` attachment list |
+| `page` | integer | Default 1 |
+
+**Returns** one page as a WebP image, with the total page count. Each page counts as one call. If the text can be read, it points to `read_document` instead.
 
 ### `find_similar_notices`
 
@@ -187,7 +200,7 @@ Problems a user or an AI can fix are returned as a normal tool result with `isEr
 
 - **Usage limit**: free accounts can make 1,000 tool calls per month, resetting on the 1st at 00:00 Korean time. Paid accounts have a higher monthly limit and a daily limit. The limit belongs to the account and is shared by every connected AI app.
 - **Not counted**: calls refused before doing any work, such as an unknown notice number, a missing permission or an attachment that could not be read. A search with no matches is counted.
-- **Rate**: `read_document` accepts 60 calls per minute per account.
+- **Rate**: `read_document` and `view_document_page` together accept 60 calls per minute per account.
 
 ## Data
 
