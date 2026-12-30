@@ -24,7 +24,7 @@ The server does not submit bids, register bidders, take payments or move money. 
 
 | Tool | What it does | Class | Changes user data | Permission |
 |---|---|---|---|---|
-| `search_notices` | Finds notices that match conditions | Read | Stores the `intent` sentence (see [Data](#data)) | read |
+| `search_notices` | Finds notices that match conditions | Read | May store the `intent` sentence (see [Data](#data)) | read |
 | `get_notice` | Shows one notice in full | Read | No | read |
 | `read_document` | Reads one attachment as Markdown | Read | No | read |
 | `view_document_page` | Shows one page of a PDF as an image | Read | No | read |
@@ -49,7 +49,7 @@ Finds notices that match the given conditions. By default it returns open notice
 
 | Input | Type | Notes |
 |---|---|---|
-| `intent` | string, **required**, up to 500 characters | The work the user is looking for and their situation, in one sentence. Used to add open notices with a similar meaning that the conditions missed. Stored in the user's account |
+| `intent` | string, **required**, up to 500 characters | The work the user is looking for and their situation, in one sentence. Used to add open notices with a similar meaning that the conditions missed. Stored only as described in [Data](#data) |
 | `code` | string | Scope: `goods`, `con` (construction), `svc` (services), or a category code from an earlier result. All three if omitted |
 | `q` | string, up to 60 characters | Keywords matched against the title, agency, notice number and summary |
 | `openOnly` | boolean | Default `true`. Set `false` to include closed notices and their results |
@@ -205,7 +205,8 @@ Problems a user or an AI can fix are returned as a normal tool result with `isEr
 ## Data
 
 - The server receives only the arguments of a tool call. It does not receive the conversation.
-- **`search_notices` stores the `intent` sentence** in the user's account. It is used to find notices with a similar meaning and to improve search, is deleted one year after it was last used, and is deleted at once when the user deletes the account. To compare meaning, the sentence may be sent to NVIDIA (United States), which turns it into numbers.
+- **`search_notices` uses the `intent` sentence** to find notices with a similar meaning. To compare meaning, the sentence may be sent to NVIDIA (United States), which turns it into numbers.
+- **Storing that sentence to improve the service**: for a new Claude connection this is off until the user turns on "서비스 개선 돕기" (Help improve the service) on the connect screen. Connections from other apps, and Claude connections made before this choice existed (December 30, 2026), store it; Claude users can turn it off under connected AI apps in settings. A stored sentence is deleted one year after it was last used, and at once when the user deletes the account.
 - Saved searches, favorites, memos and company details stay until the user deletes them or the account. After account deletion, company details are deleted at once. Favorites and saved searches are kept separately for one year and are not used in the service.
 - Privacy policy: https://work.00data.kr/privacy · Terms: https://work.00data.kr/terms
 
