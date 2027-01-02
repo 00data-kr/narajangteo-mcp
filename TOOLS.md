@@ -205,7 +205,7 @@ Problems a user or an AI can fix are returned as a normal tool result with `isEr
 ## Data
 
 - The server receives only the arguments of a tool call. It does not receive the conversation.
-- **`search_notices` uses the `intent` sentence** to find notices with a similar meaning. To compare meaning, the sentence may be sent to NVIDIA (United States), which turns it into numbers.
+- **`search_notices` uses the `intent` sentence** to find notices with a similar meaning. To compare meaning, our own server turns the sentence into numbers.
 - **Storing that sentence to improve the service**: for a new Claude connection this is off until the user turns on "서비스 개선 돕기" (Help improve the service) on the connect screen. Connections from other apps, and Claude connections made before this choice existed (December 30, 2026), store it; Claude users can turn it off under connected AI apps in settings. A stored sentence is deleted one year after it was last used, and at once when the user deletes the account.
 - Saved searches, favorites, memos and company details stay until the user deletes them or the account. After account deletion, company details are deleted at once. Favorites and saved searches are kept separately for one year and are not used in the service.
 - Privacy policy: https://work.00data.kr/privacy · Terms: https://work.00data.kr/terms
